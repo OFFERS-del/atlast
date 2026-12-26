@@ -135,7 +135,7 @@ footer strong{color:#ed343f}
   Создай персонажа, найди друзей, построй карьеру
   и стань частью большого мира ATLAST RP.</p>
   <div class="buttons">
-   <a class="btn primary" href="samp://188.127.241.74:4268">НАЧАТЬ ИГРАТЬ</a>
+   <a class="btn primary" href="samp://188.127.241.74:3356">НАЧАТЬ ИГРАТЬ</a>
    <a class="btn secondary" href="#server">ИНФОРМАЦИЯ О СЕРВЕРЕ</a>
   </div>
  </div>
@@ -211,10 +211,11 @@ footer strong{color:#ed343f}
 
 <script>
 function copyIP(){
- navigator.clipboard.writeText("188.127.241.74:4268")
+ navigator.clipboard.writeText("188.127.241.74:3356")
  .then(()=>alert("IP сервера скопирован!"))
  .catch(()=>alert("Не удалось скопировать IP"));
 }
+
 const observer=new IntersectionObserver(entries=>{
  entries.forEach(entry=>{
   if(entry.isIntersecting){
@@ -223,7 +224,9 @@ const observer=new IntersectionObserver(entries=>{
   }
  });
 },{threshold:.12});
+
 document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
 </script>
 </body>
 </html>
+
