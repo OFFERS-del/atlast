@@ -1,1 +1,230 @@
 
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ATLAST RP — Начни свою историю</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ background:#09090d;color:#fff;
+ font-family:Arial,sans-serif;
+ overflow-x:hidden
+}
+body:before{
+ content:"";position:fixed;inset:0;z-index:-2;
+ background:
+ radial-gradient(ellipse at 75% 30%,#70151c55,transparent 45%),
+ radial-gradient(ellipse at 15% 80%,#40121e44,transparent 40%),
+ linear-gradient(135deg,#09090d,#171016,#09090d);
+}
+body:after{
+ content:"";position:fixed;inset:0;z-index:-1;
+ opacity:.12;pointer-events:none;
+ background-image:radial-gradient(#fff 1px,transparent 1px);
+ background-size:45px 45px;
+}
+header{
+ position:fixed;top:0;width:100%;z-index:10;
+ padding:22px 8%;display:flex;align-items:center;
+ justify-content:space-between;
+ background:#09090dcc;backdrop-filter:blur(15px);
+ border-bottom:1px solid #ffffff12;
+}
+.logo{font-size:25px;font-weight:900;letter-spacing:2px}
+.logo span{color:#ed343f}
+nav{display:flex;gap:28px}
+nav a{color:#aaa;text-decoration:none;font-size:13px}
+nav a:hover{color:#ed343f}
+.hero{
+ min-height:100vh;display:flex;align-items:center;
+ justify-content:center;text-align:center;padding:130px 20px 70px;
+ position:relative;
+}
+.hero:before{
+ content:"";position:absolute;inset:0;
+ background:linear-gradient(0deg,#09090d,transparent 65%),
+ radial-gradient(ellipse at center,#a51d2830,transparent 65%);
+}
+.hero-content{position:relative;max-width:850px}
+.tag{
+ display:inline-block;padding:9px 18px;border:1px solid #ed343f66;
+ border-radius:30px;color:#ff5962;font-size:12px;
+ letter-spacing:3px;margin-bottom:28px
+}
+h1{font-size:clamp(55px,10vw,110px);font-weight:900;line-height:1}
+h1 span{color:#ed343f;text-shadow:0 0 35px #ed343f55}
+.hero p{color:#aaa;line-height:1.8;margin:25px auto;max-width:570px}
+.buttons{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+.btn{
+ padding:16px 27px;border-radius:6px;text-decoration:none;
+ font-weight:bold;font-size:13px;letter-spacing:1px;
+ transition:.25s;cursor:pointer;border:1px solid #ed343f
+}
+.primary{background:#ed343f;color:white}
+.secondary{color:white;background:#ffffff08}
+.btn:hover{transform:translateY(-4px);box-shadow:0 8px 30px #ed343f44}
+section{padding:90px 8%}
+.section-title{text-align:center;margin-bottom:45px}
+.section-title h2{font-size:34px}
+.section-title span{color:#ed343f}
+.section-title p{color:#888;margin-top:12px}
+.server{
+ max-width:750px;margin:auto;padding:35px;
+ background:linear-gradient(135deg,#1c151b,#111116);
+ border:1px solid #ffffff18;border-radius:12px;
+ text-align:center
+}
+.server small{color:#999;letter-spacing:3px}
+.server h3{font-size:28px;margin:17px 0}
+.ip{color:#ed4953;font-size:19px;font-weight:bold;margin:15px}
+.copy{
+ background:#ed343f;color:white;border:0;border-radius:5px;
+ padding:13px 23px;font-weight:bold;cursor:pointer
+}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.card{
+ background:linear-gradient(145deg,#19171d,#101014);
+ padding:30px;border:1px solid #ffffff12;border-radius:10px;
+ transition:.3s
+}
+.card:hover{transform:translateY(-7px);border-color:#ed343f88}
+.card .symbol{font-size:30px;margin-bottom:20px}
+.card h3{margin-bottom:12px}
+.card p{color:#999;line-height:1.7;font-size:14px}
+.news{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.news article{padding:25px;background:#17151b;border-radius:10px;border:1px solid #ffffff12}
+.news article small{color:#ed4953}
+.news h3{margin:15px 0}
+.news p{color:#999;line-height:1.7;font-size:14px}
+footer{
+ padding:35px 8%;text-align:center;border-top:1px solid #ffffff15;
+ color:#777;font-size:13px
+}
+footer strong{color:#ed343f}
+.reveal{opacity:0;transform:translateY(25px);transition:.7s}
+.reveal.show{opacity:1;transform:translateY(0)}
+@media(max-width:650px){
+ header{padding:18px 5%}
+ nav{gap:12px}
+ nav a{font-size:10px}
+ section{padding:70px 5%}
+ .server{padding:25px 12px}
+ .ip{font-size:16px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">ATLAST <span>RP</span></div>
+ <nav>
+  <a href="#home">ГЛАВНАЯ</a>
+  <a href="#about">О ПРОЕКТЕ</a>
+  <a href="#news">НОВОСТИ</a>
+ </nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+ <div class="hero-content reveal">
+  <div class="tag">SA-MP 0.3.7 • ROLEPLAY</div>
+  <h1>ATLAST <span>RP</span></h1>
+  <p>Твоя история. Твой выбор. Твой город.
+  Создай персонажа, найди друзей, построй карьеру
+  и стань частью большого мира ATLAST RP.</p>
+  <div class="buttons">
+   <a class="btn primary" href="samp://188.127.241.74:4268">НАЧАТЬ ИГРАТЬ</a>
+   <a class="btn secondary" href="#server">ИНФОРМАЦИЯ О СЕРВЕРЕ</a>
+  </div>
+ </div>
+</section>
+
+<section id="server">
+ <div class="section-title reveal">
+  <h2>НАШ <span>СЕРВЕР</span></h2>
+  <p>Подключайся и начинай свою историю</p>
+ </div>
+ <div class="server reveal">
+  <small>ATLAST ROLEPLAY</small>
+  <h3>АДРЕС СЕРВЕРА</h3>
+  <div class="ip">188.127.241.74:4268</div>
+  <button class="copy" onclick="copyIP()">СКОПИРОВАТЬ IP</button>
+ </div>
+</section>
+
+<section id="about">
+ <div class="section-title reveal">
+  <h2>ПОЧЕМУ <span>ATLAST RP?</span></h2>
+  <p>Создавай собственную историю в игровом мире</p>
+ </div>
+ <div class="cards">
+  <div class="card reveal">
+   <div class="symbol">🚘</div>
+   <h3>Автомобили</h3>
+   <p>Покупай транспорт, развивай гараж и путешествуй по городу.</p>
+  </div>
+  <div class="card reveal">
+   <div class="symbol">💼</div>
+   <h3>Работы</h3>
+   <p>Зарабатывай деньги, развивай навыки и строй карьеру.</p>
+  </div>
+  <div class="card reveal">
+   <div class="symbol">🏙️</div>
+   <h3>Организации</h3>
+   <p>Вступай во фракции, создавай связи и добивайся успеха.</p>
+  </div>
+  <div class="card reveal">
+   <div class="symbol">⚔️</div>
+   <h3>DM-режим</h3>
+   <p>Проверяй свои навыки в сражениях и соревнуйся с другими игроками.</p>
+  </div>
+ </div>
+</section>
+
+<section id="news">
+ <div class="section-title reveal">
+  <h2>ПОСЛЕДНИЕ <span>НОВОСТИ</span></h2>
+  <p>Следи за развитием нашего проекта</p>
+ </div>
+ <div class="news">
+  <article class="reveal">
+   <small>НОВОСТИ ПРОЕКТА</small>
+   <h3>ATLAST RP скоро откроется!</h3>
+   <p>Следи за новостями проекта. Впереди много интересного!</p>
+  </article>
+  <article class="reveal">
+   <small>НАШ ПРОЕКТ</small>
+   <h3>Новый игровой мир</h3>
+   <p>Готовься к приключениям, новым знакомствам и игровым событиям.</p>
+  </article>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="logo">ATLAST <span>RP</span></div>
+ <p style="margin-top:15px">ТВОЯ ИСТОРИЯ НАЧИНАЕТСЯ ЗДЕСЬ</p>
+ <p style="margin-top:20px">© 2026 ATLAST RP. Все права защищены.</p>
+</footer>
+
+<script>
+function copyIP(){
+ navigator.clipboard.writeText("188.127.241.74:4268")
+ .then(()=>alert("IP сервера скопирован!"))
+ .catch(()=>alert("Не удалось скопировать IP"));
+}
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   entry.target.classList.add("show");
+   observer.unobserve(entry.target);
+  }
+ });
+},{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
