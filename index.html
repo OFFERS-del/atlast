@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -105,6 +106,21 @@ footer{
 footer strong{color:#ed343f}
 .reveal{opacity:0;transform:translateY(25px);transition:.7s}
 .reveal.show{opacity:1;transform:translateY(0)}
+
+.error-page{
+ display:none;min-height:100vh;
+ align-items:center;justify-content:center;
+ text-align:center;padding:30px
+}
+.error-page h1{font-size:100px;color:#ed343f}
+.error-page h2{margin:15px 0}
+.error-page p{color:#999;line-height:1.7}
+.error-page a{
+ display:inline-block;margin-top:25px;
+ color:#fff;text-decoration:none;
+ background:#ed343f;padding:14px 25px;border-radius:5px
+}
+
 @media(max-width:650px){
  header{padding:18px 5%}
  nav{gap:12px}
@@ -123,19 +139,20 @@ footer strong{color:#ed343f}
   <a href="#home">ГЛАВНАЯ</a>
   <a href="#about">О ПРОЕКТЕ</a>
   <a href="#news">НОВОСТИ</a>
+  <a href="#forum" onclick="show404(event)">ФОРУМ</a>
  </nav>
 </header>
 
-<main>
+<main id="main">
 <section class="hero" id="home">
  <div class="hero-content reveal">
-  <div class="tag">SA-MP 0.3.7 • ROLEPLAY</div>
+  <div class="tag">MTA:SA • ROLEPLAY</div>
   <h1>ATLAST <span>RP</span></h1>
   <p>Твоя история. Твой выбор. Твой город.
   Создай персонажа, найди друзей, построй карьеру
   и стань частью большого мира ATLAST RP.</p>
   <div class="buttons">
-   <a class="btn primary" href="samp://188.127.241.74:3356">НАЧАТЬ ИГРАТЬ</a>
+   <a class="btn primary" href="mtasa://31.77.232.41:25024">НАЧАТЬ ИГРАТЬ</a>
    <a class="btn secondary" href="#server">ИНФОРМАЦИЯ О СЕРВЕРЕ</a>
   </div>
  </div>
@@ -147,9 +164,9 @@ footer strong{color:#ed343f}
   <p>Подключайся и начинай свою историю</p>
  </div>
  <div class="server reveal">
-  <small>ATLAST ROLEPLAY</small>
+  <small>ATLAST ROLEPLAY • MTA:SA</small>
   <h3>АДРЕС СЕРВЕРА</h3>
-  <div class="ip">188.127.241.74:3356</div>
+  <div class="ip">31.77.232.41:25024</div>
   <button class="copy" onclick="copyIP()">СКОПИРОВАТЬ IP</button>
  </div>
 </section>
@@ -203,17 +220,46 @@ footer strong{color:#ed343f}
 </section>
 </main>
 
-<footer>
+<div class="error-page" id="errorPage">
+ <div>
+  <h1>404</h1>
+  <h2>СТРАНИЦА НЕ НАЙДЕНА</h2>
+  <p>К сожалению, запрашиваемая страница не существует<br>
+  или была перемещена.</p>
+  <a href="#" onclick="hide404(event)">НА ГЛАВНУЮ</a>
+ </div>
+</div>
+
+<footer id="footer">
  <div class="logo">ATLAST <span>RP</span></div>
  <p style="margin-top:15px">ТВОЯ ИСТОРИЯ НАЧИНАЕТСЯ ЗДЕСЬ</p>
  <p style="margin-top:20px">© 2026 ATLAST RP. Все права защищены.</p>
 </footer>
 
 <script>
+const SERVER_IP="31.77.232.41:25024";
+
 function copyIP(){
- navigator.clipboard.writeText("188.127.241.74:3356")
+ navigator.clipboard.writeText(SERVER_IP)
  .then(()=>alert("IP сервера скопирован!"))
  .catch(()=>alert("Не удалось скопировать IP"));
+}
+
+function show404(event){
+ event.preventDefault();
+ document.getElementById("main").style.display="none";
+ document.getElementById("footer").style.display="none";
+ document.getElementById("errorPage").style.display="flex";
+ window.scrollTo(0,0);
+}
+
+function hide404(event){
+ event.preventDefault();
+ document.getElementById("main").style.display="block";
+ document.getElementById("footer").style.display="block";
+ document.getElementById("errorPage").style.display="none";
+ history.replaceState(null,"",location.pathname);
+ window.scrollTo(0,0);
 }
 
 const observer=new IntersectionObserver(entries=>{
@@ -229,4 +275,4 @@ document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
 </script>
 </body>
 </html>
-
+```
